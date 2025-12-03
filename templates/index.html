@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Flight Risk — Aviator Style</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <!-- Top Header Bar -->
+  <header class="top-bar">
+    <div class="logo">
+      <span class="logo-icon">✈️</span>
+      <span class="logo-text">Aviator</span>
+    </div>
+    <div class="balance-display">
+      <span class="balance-label">Balance</span>
+      <span id="balance" class="balance-amount">{{ balance }}</span>
+      <span class="currency">KES</span>
+    </div>
+  </header>
+
+  <!-- Previous Results Ticker -->
+  <div class="results-ticker">
+    <div class="ticker-label">Previous Results:</div>
+    <div class="ticker-results" id="ticker">
+      <!-- Dynamically populated -->
+    </div>
+  </div>
+
+  <!-- Main Game Container -->
+  <div class="game-container">
+    <!-- Game Canvas Section -->
+    <section class="game-screen">
+      <canvas id="gameCanvas"></canvas>
+      <div class="game-overlay">
+        <div id="multiplier" class="multiplier-display">1.00x</div>
+        <div id="status" class="status-text">Waiting for next round...</div>
+      </div>
+      
+      <!-- FUN MODE Banner -->
+      <div class="fun-mode-banner">FUN MODE</div>
+    </section>
+
+    <!-- Betting Panels -->
+    <div class="betting-panels">
+      <!-- Bet Panel 1 -->
+      <div class="bet-panel">
+        <div class="panel-tabs">
+          <button class="tab active">Bet</button>
+          <button class="tab">Auto</button>
+        </div>
+        
+        <div class="bet-content">
+          <div class="bet-amount-section">
+            <label>Bet Amount</label>
+            <div class="amount-input-wrapper">
+              <button class="amount-btn minus">−</button>
+              <input type="number" id="bet1" class="bet-input" value="10.00" min="1" step="1">
+              <button class="amount-btn plus">+</button>
+            </div>
+            <div class="quick-amounts">
+              <button class="quick-btn" data-value="100">100</button>
+              <button class="quick-btn" data-value="200">200</button>
+              <button class="quick-btn" data-value="500">500</button>
+              <button class="quick-btn" data-value="10000">10,000</button>
+            </div>
+          </div>
+
+          <button id="start" class="bet-button">
+            Bet <span class="bet-button-amount">10.00 KES</span>
+          </button>
+          
+          <button id="cashout" class="cashout-button" disabled>
+            Cash Out <span id="cashout-amount">0.00x</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bet Panel 2 (Optional second bet) -->
+      <div class="bet-panel">
+        <div class="panel-tabs">
+          <button class="tab active">Bet</button>
+          <button class="tab">Auto</button>
+        </div>
+        
+        <div class="bet-content">
+          <div class="bet-amount-section">
+            <label>Bet Amount</label>
+            <div class="amount-input-wrapper">
+              <button class="amount-btn minus">−</button>
+              <input type="number" id="bet2" class="bet-input" value="10.00" min="1" step="1">
+              <button class="amount-btn plus">+</button>
+            </div>
+            <div class="quick-amounts">
+              <button class="quick-btn" data-value="100">100</button>
+              <button class="quick-btn" data-value="200">200</button>
+              <button class="quick-btn" data-value="500">500</button>
+              <button class="quick-btn" data-value="10000">10,000</button>
+            </div>
+          </div>
+
+          <button class="bet-button secondary">
+            Bet <span class="bet-button-amount">10.00 KES</span>
+          </button>
+          
+          <button class="cashout-button" disabled>
+            Cash Out <span>0.00x</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Section: Bets Table & Settings -->
+  <div class="bottom-container">
+    <!-- All Bets Section -->
+    <section class="bets-section">
+      <div class="section-tabs">
+        <button class="section-tab active">All Bets</button>
+        <button class="section-tab">My Bets</button>
+        <button class="section-tab">Top</button>
+      </div>
+      
+      <div class="bets-table-wrapper">
+        <table class="bets-table">
+          <thead>
+            <tr>
+              <th>Player</th>
+              <th>Bet KES</th>
+              <th>x</th>
+              <th>Win KES</th>
+            </tr>
+          </thead>
+          <tbody id="bets-tbody">
+            <tr>
+              <td colspan="4" class="no-bets">No bets yet</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Provably Fair Section -->
+    <section class="fair-section">
+      <h3>🔐 Provably Fair</h3>
+      <div class="fair-content">
+        <div class="fair-row">
+          <label>Client Seed:</label>
+          <input type="text" id="client-seed" placeholder="demo-seed" value="demo-seed">
+        </div>
+        <div class="fair-row">
+          <label>Commitment:</label>
+          <input type="text" id="commitment" readonly value="—">
+        </div>
+      </div>
+      
+      <div id="log" class="log-section"></div>
+    </section>
+  </div>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>

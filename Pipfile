@@ -1,0 +1,20 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+flask-sqlalchemy = "*"
+flask-migrate = "*"
+flask-cors = "*"
+flask-limiter = "*"
+python-dotenv = "*"
+redis = "*"
+flask-jwt-extended = "*"
+flask-login = "*"
+flask = "==3.0.3"
+
+[dev-packages]
+
+[requires]
+python_version = "3.12"

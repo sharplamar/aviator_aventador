@@ -1,0 +1,467 @@
+2025-10-02 15:36:16,316 [INFO] Generated new game seed
+2025-10-02 15:36:16,323 [INFO] Crash point calculated: 1.22x
+2025-10-02 15:36:51,586 [INFO] Generated new game seed
+2025-10-02 15:36:51,587 [INFO] Crash point calculated: 1.22x
+2025-10-02 15:40:11,656 [INFO] Generated new game seed
+2025-10-02 15:40:11,657 [INFO] Crash point calculated: 1.22x
+2025-10-02 15:44:00,330 [INFO] Generated new game seed
+2025-10-02 15:44:00,332 [INFO] Crash point calculated: 1.22x
+2025-10-02 15:51:35,032 [INFO] Generated new game seed
+2025-10-02 15:51:35,035 [INFO] Crash point calculated: 1.22x
+2025-10-02 17:13:46,839 [INFO] Generated new game seed
+2025-10-02 17:13:46,840 [INFO] Crash point calculated: 1.22x
+2025-10-02 17:37:21,378 [INFO] BEGIN (implicit)
+2025-10-02 17:37:21,379 [INFO] PRAGMA main.table_info("users")
+2025-10-02 17:37:21,379 [INFO] [raw sql] ()
+2025-10-02 17:37:21,381 [INFO] PRAGMA temp.table_info("users")
+2025-10-02 17:37:21,381 [INFO] [raw sql] ()
+2025-10-02 17:37:21,382 [INFO] PRAGMA main.table_info("login_attempts")
+2025-10-02 17:37:21,382 [INFO] [raw sql] ()
+2025-10-02 17:37:21,382 [INFO] PRAGMA temp.table_info("login_attempts")
+2025-10-02 17:37:21,382 [INFO] [raw sql] ()
+2025-10-02 17:37:21,382 [INFO] PRAGMA main.table_info("games")
+2025-10-02 17:37:21,382 [INFO] [raw sql] ()
+2025-10-02 17:37:21,382 [INFO] PRAGMA temp.table_info("games")
+2025-10-02 17:37:21,382 [INFO] [raw sql] ()
+2025-10-02 17:37:21,382 [INFO] PRAGMA main.table_info("bets")
+2025-10-02 17:37:21,384 [INFO] [raw sql] ()
+2025-10-02 17:37:21,384 [INFO] PRAGMA temp.table_info("bets")
+2025-10-02 17:37:21,385 [INFO] [raw sql] ()
+2025-10-02 17:37:21,385 [INFO] PRAGMA main.table_info("transactions")
+2025-10-02 17:37:21,385 [INFO] [raw sql] ()
+2025-10-02 17:37:21,385 [INFO] PRAGMA temp.table_info("transactions")
+2025-10-02 17:37:21,385 [INFO] [raw sql] ()
+2025-10-02 17:37:21,386 [INFO] 
+CREATE TABLE users (
+	id INTEGER NOT NULL, 
+	username VARCHAR(80) NOT NULL, 
+	email VARCHAR(120) NOT NULL, 
+	password_hash VARCHAR(256) NOT NULL, 
+	role VARCHAR(20), 
+	created_at DATETIME, 
+	PRIMARY KEY (id), 
+	UNIQUE (username), 
+	UNIQUE (email)
+)
+
+
+2025-10-02 17:37:21,386 [INFO] [no key 0.00058s] ()
+2025-10-02 17:37:21,391 [INFO] 
+CREATE TABLE login_attempts (
+	id INTEGER NOT NULL, 
+	user_id INTEGER, 
+	ip_address VARCHAR(45), 
+	successful BOOLEAN, 
+	timestamp DATETIME, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(user_id) REFERENCES users (id)
+)
+
+
+2025-10-02 17:37:21,391 [INFO] [no key 0.00026s] ()
+2025-10-02 17:37:21,393 [INFO] 
+CREATE TABLE games (
+	id INTEGER NOT NULL, 
+	user_id INTEGER NOT NULL, 
+	crash_point FLOAT NOT NULL, 
+	started_at DATETIME, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(user_id) REFERENCES users (id)
+)
+
+
+2025-10-02 17:37:21,393 [INFO] [no key 0.00041s] ()
+2025-10-02 17:37:21,398 [INFO] 
+CREATE TABLE transactions (
+	id INTEGER NOT NULL, 
+	user_id INTEGER NOT NULL, 
+	amount FLOAT NOT NULL, 
+	currency VARCHAR(10), 
+	status VARCHAR(20), 
+	created_at DATETIME, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(user_id) REFERENCES users (id)
+)
+
+
+2025-10-02 17:37:21,398 [INFO] [no key 0.00036s] ()
+2025-10-02 17:37:21,401 [INFO] 
+CREATE TABLE bets (
+	id INTEGER NOT NULL, 
+	user_id INTEGER NOT NULL, 
+	game_id INTEGER NOT NULL, 
+	amount FLOAT NOT NULL, 
+	cashout_multiplier FLOAT, 
+	profit FLOAT, 
+	placed_at DATETIME, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(user_id) REFERENCES users (id), 
+	FOREIGN KEY(game_id) REFERENCES games (id)
+)
+
+
+2025-10-02 17:37:21,401 [INFO] [no key 0.00034s] ()
+2025-10-02 17:37:21,404 [INFO] COMMIT
+2025-10-02 17:37:21,459 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.100.194:5000
+2025-10-02 17:37:21,459 [INFO] [33mPress CTRL+C to quit[0m
+2025-10-02 17:37:21,461 [INFO]  * Restarting with stat
+2025-10-02 17:37:22,258 [INFO] BEGIN (implicit)
+2025-10-02 17:37:22,258 [INFO] PRAGMA main.table_info("users")
+2025-10-02 17:37:22,259 [INFO] [raw sql] ()
+2025-10-02 17:37:22,260 [INFO] PRAGMA main.table_info("login_attempts")
+2025-10-02 17:37:22,260 [INFO] [raw sql] ()
+2025-10-02 17:37:22,260 [INFO] PRAGMA main.table_info("games")
+2025-10-02 17:37:22,260 [INFO] [raw sql] ()
+2025-10-02 17:37:22,260 [INFO] PRAGMA main.table_info("bets")
+2025-10-02 17:37:22,260 [INFO] [raw sql] ()
+2025-10-02 17:37:22,261 [INFO] PRAGMA main.table_info("transactions")
+2025-10-02 17:37:22,261 [INFO] [raw sql] ()
+2025-10-02 17:37:22,261 [INFO] COMMIT
+2025-10-02 17:37:22,279 [WARNING]  * Debugger is active!
+2025-10-02 17:37:22,282 [INFO]  * Debugger PIN: 120-342-846
+2025-10-02 17:44:03,792 [INFO] BEGIN (implicit)
+2025-10-02 17:44:03,792 [INFO] PRAGMA main.table_info("users")
+2025-10-02 17:44:03,793 [INFO] [raw sql] ()
+2025-10-02 17:44:03,793 [INFO] PRAGMA main.table_info("login_attempts")
+2025-10-02 17:44:03,793 [INFO] [raw sql] ()
+2025-10-02 17:44:03,794 [INFO] PRAGMA main.table_info("games")
+2025-10-02 17:44:03,794 [INFO] [raw sql] ()
+2025-10-02 17:44:03,794 [INFO] PRAGMA main.table_info("bets")
+2025-10-02 17:44:03,794 [INFO] [raw sql] ()
+2025-10-02 17:44:03,794 [INFO] PRAGMA main.table_info("transactions")
+2025-10-02 17:44:03,802 [INFO] [raw sql] ()
+2025-10-02 17:44:03,802 [INFO] COMMIT
+2025-10-02 17:44:03,830 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.100.194:5000
+2025-10-02 17:44:03,830 [INFO] [33mPress CTRL+C to quit[0m
+2025-10-02 17:44:03,830 [INFO]  * Restarting with stat
+2025-10-02 17:44:04,586 [INFO] BEGIN (implicit)
+2025-10-02 17:44:04,586 [INFO] PRAGMA main.table_info("users")
+2025-10-02 17:44:04,586 [INFO] [raw sql] ()
+2025-10-02 17:44:04,586 [INFO] PRAGMA main.table_info("login_attempts")
+2025-10-02 17:44:04,586 [INFO] [raw sql] ()
+2025-10-02 17:44:04,586 [INFO] PRAGMA main.table_info("games")
+2025-10-02 17:44:04,586 [INFO] [raw sql] ()
+2025-10-02 17:44:04,586 [INFO] PRAGMA main.table_info("bets")
+2025-10-02 17:44:04,586 [INFO] [raw sql] ()
+2025-10-02 17:44:04,586 [INFO] PRAGMA main.table_info("transactions")
+2025-10-02 17:44:04,586 [INFO] [raw sql] ()
+2025-10-02 17:44:04,586 [INFO] COMMIT
+2025-10-02 17:44:04,610 [WARNING]  * Debugger is active!
+2025-10-02 17:44:04,612 [INFO]  * Debugger PIN: 120-342-846
+2025-10-02 19:37:52,865 [INFO] 127.0.0.1 - - [02/Oct/2025 19:37:52] "[33mGET / HTTP/1.1[0m" 404 -
+2025-10-02 19:38:11,903 [INFO] BEGIN (implicit)
+2025-10-02 19:38:11,903 [INFO] PRAGMA main.table_info("users")
+2025-10-02 19:38:11,904 [INFO] [raw sql] ()
+2025-10-02 19:38:11,904 [INFO] PRAGMA main.table_info("login_attempts")
+2025-10-02 19:38:11,905 [INFO] [raw sql] ()
+2025-10-02 19:38:11,905 [INFO] PRAGMA main.table_info("games")
+2025-10-02 19:38:11,905 [INFO] [raw sql] ()
+2025-10-02 19:38:11,905 [INFO] PRAGMA main.table_info("bets")
+2025-10-02 19:38:11,906 [INFO] [raw sql] ()
+2025-10-02 19:38:11,906 [INFO] PRAGMA main.table_info("transactions")
+2025-10-02 19:38:11,906 [INFO] [raw sql] ()
+2025-10-02 19:38:11,906 [INFO] COMMIT
+2025-10-02 19:38:11,964 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.100.194:5000
+2025-10-02 19:38:11,964 [INFO] [33mPress CTRL+C to quit[0m
+2025-10-02 19:38:11,966 [INFO]  * Restarting with stat
+2025-10-02 19:38:12,792 [INFO] BEGIN (implicit)
+2025-10-02 19:38:12,792 [INFO] PRAGMA main.table_info("users")
+2025-10-02 19:38:12,792 [INFO] [raw sql] ()
+2025-10-02 19:38:12,793 [INFO] PRAGMA main.table_info("login_attempts")
+2025-10-02 19:38:12,793 [INFO] [raw sql] ()
+2025-10-02 19:38:12,793 [INFO] PRAGMA main.table_info("games")
+2025-10-02 19:38:12,793 [INFO] [raw sql] ()
+2025-10-02 19:38:12,793 [INFO] PRAGMA main.table_info("bets")
+2025-10-02 19:38:12,793 [INFO] [raw sql] ()
+2025-10-02 19:38:12,793 [INFO] PRAGMA main.table_info("transactions")
+2025-10-02 19:38:12,793 [INFO] [raw sql] ()
+2025-10-02 19:38:12,793 [INFO] COMMIT
+2025-10-02 19:38:12,813 [WARNING]  * Debugger is active!
+2025-10-02 19:38:12,823 [INFO]  * Debugger PIN: 120-342-846
+2025-10-02 19:38:24,758 [INFO] 127.0.0.1 - - [02/Oct/2025 19:38:24] "[33mGET / HTTP/1.1[0m" 404 -
+2025-10-02 19:49:40,189 [INFO] 127.0.0.1 - - [02/Oct/2025 19:49:40] "[33mGET /status HTTP/1.1[0m" 404 -
+2025-10-02 19:49:52,579 [INFO] 127.0.0.1 - - [02/Oct/2025 19:49:52] "[33mGET /status/ HTTP/1.1[0m" 404 -
+2025-10-02 19:50:42,521 [INFO] BEGIN (implicit)
+2025-10-02 19:50:42,523 [INFO] PRAGMA main.table_info("users")
+2025-10-02 19:50:42,523 [INFO] [raw sql] ()
+2025-10-02 19:50:42,523 [INFO] PRAGMA main.table_info("login_attempts")
+2025-10-02 19:50:42,525 [INFO] [raw sql] ()
+2025-10-02 19:50:42,525 [INFO] PRAGMA main.table_info("games")
+2025-10-02 19:50:42,525 [INFO] [raw sql] ()
+2025-10-02 19:50:42,527 [INFO] PRAGMA main.table_info("bets")
+2025-10-02 19:50:42,527 [INFO] [raw sql] ()
+2025-10-02 19:50:42,527 [INFO] PRAGMA main.table_info("transactions")
+2025-10-02 19:50:42,527 [INFO] [raw sql] ()
+2025-10-02 19:50:42,529 [INFO] COMMIT
+2025-10-02 19:50:47,555 [INFO] BEGIN (implicit)
+2025-10-02 19:50:47,556 [INFO] PRAGMA main.table_info("users")
+2025-10-02 19:50:47,556 [INFO] [raw sql] ()
+2025-10-02 19:50:47,558 [INFO] PRAGMA main.table_info("login_attempts")
+2025-10-02 19:50:47,558 [INFO] [raw sql] ()
+2025-10-02 19:50:47,559 [INFO] PRAGMA main.table_info("games")
+2025-10-02 19:50:47,559 [INFO] [raw sql] ()
+2025-10-02 19:50:47,560 [INFO] PRAGMA main.table_info("bets")
+2025-10-02 19:50:47,560 [INFO] [raw sql] ()
+2025-10-02 19:50:47,561 [INFO] PRAGMA main.table_info("transactions")
+2025-10-02 19:50:47,561 [INFO] [raw sql] ()
+2025-10-02 19:50:47,562 [INFO] COMMIT
+2025-10-02 19:50:47,577 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-10-02 19:50:47,577 [INFO] [33mPress CTRL+C to quit[0m
+2025-10-02 19:51:00,761 [INFO] 127.0.0.1 - - [02/Oct/2025 19:51:00] "[33mGET /status/ HTTP/1.1[0m" 404 -
+2025-10-02 19:51:11,942 [INFO] 127.0.0.1 - - [02/Oct/2025 19:51:11] "[33mGET /status/ HTTP/1.1[0m" 404 -
+2025-10-02 19:51:27,640 [INFO] BEGIN (implicit)
+2025-10-02 19:51:27,641 [INFO] PRAGMA main.table_info("users")
+2025-10-02 19:51:27,641 [INFO] [raw sql] ()
+2025-10-02 19:51:27,643 [INFO] PRAGMA main.table_info("login_attempts")
+2025-10-02 19:51:27,643 [INFO] [raw sql] ()
+2025-10-02 19:51:27,644 [INFO] PRAGMA main.table_info("games")
+2025-10-02 19:51:27,644 [INFO] [raw sql] ()
+2025-10-02 19:51:27,645 [INFO] PRAGMA main.table_info("bets")
+2025-10-02 19:51:27,645 [INFO] [raw sql] ()
+2025-10-02 19:51:27,646 [INFO] PRAGMA main.table_info("transactions")
+2025-10-02 19:51:27,646 [INFO] [raw sql] ()
+2025-10-02 19:51:27,647 [INFO] COMMIT
+2025-10-02 19:51:27,694 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-10-02 19:51:27,694 [INFO] [33mPress CTRL+C to quit[0m
+2025-10-02 19:51:27,697 [INFO]  * Restarting with stat
+2025-10-02 19:51:29,182 [INFO] BEGIN (implicit)
+2025-10-02 19:51:29,183 [INFO] PRAGMA main.table_info("users")
+2025-10-02 19:51:29,183 [INFO] [raw sql] ()
+2025-10-02 19:51:29,185 [INFO] PRAGMA main.table_info("login_attempts")
+2025-10-02 19:51:29,185 [INFO] [raw sql] ()
+2025-10-02 19:51:29,185 [INFO] PRAGMA main.table_info("games")
+2025-10-02 19:51:29,185 [INFO] [raw sql] ()
+2025-10-02 19:51:29,185 [INFO] PRAGMA main.table_info("bets")
+2025-10-02 19:51:29,185 [INFO] [raw sql] ()
+2025-10-02 19:51:29,188 [INFO] PRAGMA main.table_info("transactions")
+2025-10-02 19:51:29,188 [INFO] [raw sql] ()
+2025-10-02 19:51:29,188 [INFO] COMMIT
+2025-10-02 19:51:29,211 [WARNING]  * Debugger is active!
+2025-10-02 19:51:29,215 [INFO]  * Debugger PIN: 120-342-846
+2025-10-02 19:51:56,433 [INFO] BEGIN (implicit)
+2025-10-02 19:51:56,435 [INFO] PRAGMA main.table_info("users")
+2025-10-02 19:51:56,435 [INFO] [raw sql] ()
+2025-10-02 19:51:56,436 [INFO] PRAGMA main.table_info("login_attempts")
+2025-10-02 19:51:56,437 [INFO] [raw sql] ()
+2025-10-02 19:51:56,437 [INFO] PRAGMA main.table_info("games")
+2025-10-02 19:51:56,437 [INFO] [raw sql] ()
+2025-10-02 19:51:56,437 [INFO] PRAGMA main.table_info("bets")
+2025-10-02 19:51:56,438 [INFO] [raw sql] ()
+2025-10-02 19:51:56,438 [INFO] PRAGMA main.table_info("transactions")
+2025-10-02 19:51:56,438 [INFO] [raw sql] ()
+2025-10-02 19:51:56,440 [INFO] COMMIT
+2025-10-02 19:51:56,475 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-10-02 19:51:56,475 [INFO] [33mPress CTRL+C to quit[0m
+2025-10-02 19:51:56,477 [INFO]  * Restarting with stat
+2025-10-02 19:51:57,981 [INFO] BEGIN (implicit)
+2025-10-02 19:51:57,982 [INFO] PRAGMA main.table_info("users")
+2025-10-02 19:51:57,994 [INFO] [raw sql] ()
+2025-10-02 19:51:57,995 [INFO] PRAGMA main.table_info("login_attempts")
+2025-10-02 19:51:57,995 [INFO] [raw sql] ()
+2025-10-02 19:51:57,995 [INFO] PRAGMA main.table_info("games")
+2025-10-02 19:51:57,995 [INFO] [raw sql] ()
+2025-10-02 19:51:57,996 [INFO] PRAGMA main.table_info("bets")
+2025-10-02 19:51:57,996 [INFO] [raw sql] ()
+2025-10-02 19:51:57,996 [INFO] PRAGMA main.table_info("transactions")
+2025-10-02 19:51:57,996 [INFO] [raw sql] ()
+2025-10-02 19:51:57,998 [INFO] COMMIT
+2025-10-02 19:51:58,021 [WARNING]  * Debugger is active!
+2025-10-02 19:51:58,025 [INFO]  * Debugger PIN: 120-342-846
+2025-10-02 19:52:03,781 [INFO] 127.0.0.1 - - [02/Oct/2025 19:52:03] "[33mGET /status/ HTTP/1.1[0m" 404 -
+2025-10-02 19:52:20,090 [INFO] 127.0.0.1 - - [02/Oct/2025 19:52:20] "[33mGET /status/ HTTP/1.1[0m" 404 -
+2025-10-02 19:54:07,978 [INFO] 127.0.0.1 - - [02/Oct/2025 19:54:07] "[33mGET /status HTTP/1.1[0m" 404 -
+2025-10-02 19:54:22,296 [INFO] 127.0.0.1 - - [02/Oct/2025 19:54:22] "[33mGET / HTTP/1.1[0m" 404 -
+2025-10-02 19:55:30,271 [INFO] 127.0.0.1 - - [02/Oct/2025 19:55:30] "[33mGET /status HTTP/1.1[0m" 404 -
+2025-10-02 19:55:55,135 [INFO] 127.0.0.1 - - [02/Oct/2025 19:55:55] "[33mGET /status/ HTTP/1.1[0m" 404 -
+2025-10-02 19:56:16,247 [INFO] 127.0.0.1 - - [02/Oct/2025 19:56:16] "[33mGET /status HTTP/1.1[0m" 404 -
+2025-10-02 19:58:17,282 [INFO] 127.0.0.1 - - [02/Oct/2025 19:58:17] "[33mGET /api/stream/ HTTP/1.1[0m" 404 -
+2025-10-02 19:58:38,315 [INFO] 127.0.0.1 - - [02/Oct/2025 19:58:38] "[33mGET /api/stream/1 HTTP/1.1[0m" 404 -
+2025-10-02 20:00:12,014 [INFO] BEGIN (implicit)
+2025-10-02 20:00:12,014 [INFO] PRAGMA main.table_info("users")
+2025-10-02 20:00:12,015 [INFO] [raw sql] ()
+2025-10-02 20:00:12,015 [INFO] PRAGMA main.table_info("login_attempts")
+2025-10-02 20:00:12,016 [INFO] [raw sql] ()
+2025-10-02 20:00:12,016 [INFO] PRAGMA main.table_info("games")
+2025-10-02 20:00:12,016 [INFO] [raw sql] ()
+2025-10-02 20:00:12,017 [INFO] PRAGMA main.table_info("bets")
+2025-10-02 20:00:12,017 [INFO] [raw sql] ()
+2025-10-02 20:00:12,017 [INFO] PRAGMA main.table_info("transactions")
+2025-10-02 20:00:12,017 [INFO] [raw sql] ()
+2025-10-02 20:00:12,018 [INFO] COMMIT
+2025-10-02 20:00:12,029 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-10-02 20:00:12,029 [INFO] [33mPress CTRL+C to quit[0m
+2025-10-02 20:00:31,928 [INFO] 127.0.0.1 - - [02/Oct/2025 20:00:31] "[33mGET /status HTTP/1.1[0m" 404 -
+2025-10-02 20:00:37,749 [INFO] 127.0.0.1 - - [02/Oct/2025 20:00:37] "[33mGET /status HTTP/1.1[0m" 404 -
+2025-10-02 20:01:26,455 [INFO] 127.0.0.1 - - [02/Oct/2025 20:01:26] "[33mPOST /api/reveal HTTP/1.1[0m" 404 -
+2025-10-02 20:01:48,611 [INFO] 127.0.0.1 - - [02/Oct/2025 20:01:48] "[33mPOST /api/start_round HTTP/1.1[0m" 404 -
+2025-10-02 20:01:56,138 [INFO] 127.0.0.1 - - [02/Oct/2025 20:01:56] "[33mPOST /api/cashout HTTP/1.1[0m" 404 -
+2025-10-02 20:02:04,840 [INFO] 127.0.0.1 - - [02/Oct/2025 20:02:04] "[33mPOST /api/reveal HTTP/1.1[0m" 404 -
+2025-10-03 19:54:20,255 [INFO] BEGIN (implicit)
+2025-10-03 19:54:20,256 [INFO] PRAGMA main.table_info("users")
+2025-10-03 19:54:20,256 [INFO] [raw sql] ()
+2025-10-03 19:54:20,262 [INFO] PRAGMA main.table_info("login_attempts")
+2025-10-03 19:54:20,262 [INFO] [raw sql] ()
+2025-10-03 19:54:20,262 [INFO] PRAGMA main.table_info("games")
+2025-10-03 19:54:20,262 [INFO] [raw sql] ()
+2025-10-03 19:54:20,265 [INFO] PRAGMA main.table_info("bets")
+2025-10-03 19:54:20,265 [INFO] [raw sql] ()
+2025-10-03 19:54:20,267 [INFO] PRAGMA main.table_info("transactions")
+2025-10-03 19:54:20,267 [INFO] [raw sql] ()
+2025-10-03 19:54:20,268 [INFO] COMMIT
+2025-10-03 19:54:20,369 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-10-03 19:54:20,369 [INFO] [33mPress CTRL+C to quit[0m
+2025-10-03 19:54:20,375 [INFO]  * Restarting with stat
+2025-10-03 19:54:22,559 [INFO] BEGIN (implicit)
+2025-10-03 19:54:22,560 [INFO] PRAGMA main.table_info("users")
+2025-10-03 19:54:22,560 [INFO] [raw sql] ()
+2025-10-03 19:54:22,562 [INFO] PRAGMA main.table_info("login_attempts")
+2025-10-03 19:54:22,562 [INFO] [raw sql] ()
+2025-10-03 19:54:22,562 [INFO] PRAGMA main.table_info("games")
+2025-10-03 19:54:22,564 [INFO] [raw sql] ()
+2025-10-03 19:54:22,564 [INFO] PRAGMA main.table_info("bets")
+2025-10-03 19:54:22,565 [INFO] [raw sql] ()
+2025-10-03 19:54:22,565 [INFO] PRAGMA main.table_info("transactions")
+2025-10-03 19:54:22,566 [INFO] [raw sql] ()
+2025-10-03 19:54:22,566 [INFO] COMMIT
+2025-10-03 19:54:22,597 [WARNING]  * Debugger is active!
+2025-10-03 19:54:22,604 [INFO]  * Debugger PIN: 120-342-846
+2025-10-03 20:28:56,407 [INFO] BEGIN (implicit)
+2025-10-03 20:28:56,407 [INFO] PRAGMA main.table_info("users")
+2025-10-03 20:28:56,408 [INFO] [raw sql] ()
+2025-10-03 20:28:56,408 [INFO] PRAGMA main.table_info("login_attempts")
+2025-10-03 20:28:56,408 [INFO] [raw sql] ()
+2025-10-03 20:28:56,408 [INFO] PRAGMA main.table_info("games")
+2025-10-03 20:28:56,408 [INFO] [raw sql] ()
+2025-10-03 20:28:56,408 [INFO] PRAGMA main.table_info("bets")
+2025-10-03 20:28:56,408 [INFO] [raw sql] ()
+2025-10-03 20:28:56,410 [INFO] PRAGMA main.table_info("transactions")
+2025-10-03 20:28:56,410 [INFO] [raw sql] ()
+2025-10-03 20:28:56,410 [INFO] COMMIT
+2025-10-03 20:28:56,450 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.100.194:5000
+2025-10-03 20:28:56,450 [INFO] [33mPress CTRL+C to quit[0m
+2025-10-03 20:28:56,453 [INFO]  * Restarting with stat
+2025-10-03 20:28:57,308 [INFO] BEGIN (implicit)
+2025-10-03 20:28:57,308 [INFO] PRAGMA main.table_info("users")
+2025-10-03 20:28:57,308 [INFO] [raw sql] ()
+2025-10-03 20:28:57,310 [INFO] PRAGMA main.table_info("login_attempts")
+2025-10-03 20:28:57,310 [INFO] [raw sql] ()
+2025-10-03 20:28:57,310 [INFO] PRAGMA main.table_info("games")
+2025-10-03 20:28:57,310 [INFO] [raw sql] ()
+2025-10-03 20:28:57,310 [INFO] PRAGMA main.table_info("bets")
+2025-10-03 20:28:57,310 [INFO] [raw sql] ()
+2025-10-03 20:28:57,310 [INFO] PRAGMA main.table_info("transactions")
+2025-10-03 20:28:57,310 [INFO] [raw sql] ()
+2025-10-03 20:28:57,310 [INFO] COMMIT
+2025-10-03 20:28:57,330 [WARNING]  * Debugger is active!
+2025-10-03 20:28:57,332 [INFO]  * Debugger PIN: 120-342-846
+2025-10-03 20:33:40,479 [INFO] BEGIN (implicit)
+2025-10-03 20:33:40,480 [INFO] PRAGMA main.table_info("users")
+2025-10-03 20:33:40,480 [INFO] [raw sql] ()
+2025-10-03 20:33:40,480 [INFO] PRAGMA main.table_info("login_attempts")
+2025-10-03 20:33:40,480 [INFO] [raw sql] ()
+2025-10-03 20:33:40,482 [INFO] PRAGMA main.table_info("games")
+2025-10-03 20:33:40,482 [INFO] [raw sql] ()
+2025-10-03 20:33:40,482 [INFO] PRAGMA main.table_info("bets")
+2025-10-03 20:33:40,482 [INFO] [raw sql] ()
+2025-10-03 20:33:40,482 [INFO] PRAGMA main.table_info("transactions")
+2025-10-03 20:33:40,483 [INFO] [raw sql] ()
+2025-10-03 20:33:40,483 [INFO] COMMIT
+2025-10-03 20:33:40,513 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.100.194:5000
+2025-10-03 20:33:40,513 [INFO] [33mPress CTRL+C to quit[0m
+2025-10-03 20:33:40,516 [INFO]  * Restarting with stat
+2025-10-03 20:33:41,325 [INFO] BEGIN (implicit)
+2025-10-03 20:33:41,326 [INFO] PRAGMA main.table_info("users")
+2025-10-03 20:33:41,326 [INFO] [raw sql] ()
+2025-10-03 20:33:41,327 [INFO] PRAGMA main.table_info("login_attempts")
+2025-10-03 20:33:41,327 [INFO] [raw sql] ()
+2025-10-03 20:33:41,327 [INFO] PRAGMA main.table_info("games")
+2025-10-03 20:33:41,327 [INFO] [raw sql] ()
+2025-10-03 20:33:41,328 [INFO] PRAGMA main.table_info("bets")
+2025-10-03 20:33:41,328 [INFO] [raw sql] ()
+2025-10-03 20:33:41,328 [INFO] PRAGMA main.table_info("transactions")
+2025-10-03 20:33:41,328 [INFO] [raw sql] ()
+2025-10-03 20:33:41,329 [INFO] COMMIT
+2025-10-03 20:33:41,347 [WARNING]  * Debugger is active!
+2025-10-03 20:33:41,349 [INFO]  * Debugger PIN: 120-342-846
+2025-10-31 14:47:01,614 [INFO] BEGIN (implicit)
+2025-10-31 14:47:01,616 [INFO] PRAGMA main.table_info("users")
+2025-10-31 14:47:01,616 [INFO] [raw sql] ()
+2025-10-31 14:47:01,620 [INFO] PRAGMA main.table_info("login_attempts")
+2025-10-31 14:47:01,621 [INFO] [raw sql] ()
+2025-10-31 14:47:01,622 [INFO] PRAGMA main.table_info("games")
+2025-10-31 14:47:01,622 [INFO] [raw sql] ()
+2025-10-31 14:47:01,623 [INFO] PRAGMA main.table_info("bets")
+2025-10-31 14:47:01,623 [INFO] [raw sql] ()
+2025-10-31 14:47:01,624 [INFO] PRAGMA main.table_info("transactions")
+2025-10-31 14:47:01,624 [INFO] [raw sql] ()
+2025-10-31 14:47:01,625 [INFO] COMMIT
+2025-10-31 14:47:01,676 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-10-31 14:47:01,676 [INFO] [33mPress CTRL+C to quit[0m
+2025-10-31 14:47:01,681 [INFO]  * Restarting with stat
+2025-10-31 14:47:03,185 [INFO] BEGIN (implicit)
+2025-10-31 14:47:03,186 [INFO] PRAGMA main.table_info("users")
+2025-10-31 14:47:03,186 [INFO] [raw sql] ()
+2025-10-31 14:47:03,187 [INFO] PRAGMA main.table_info("login_attempts")
+2025-10-31 14:47:03,189 [INFO] [raw sql] ()
+2025-10-31 14:47:03,189 [INFO] PRAGMA main.table_info("games")
+2025-10-31 14:47:03,190 [INFO] [raw sql] ()
+2025-10-31 14:47:03,190 [INFO] PRAGMA main.table_info("bets")
+2025-10-31 14:47:03,191 [INFO] [raw sql] ()
+2025-10-31 14:47:03,191 [INFO] PRAGMA main.table_info("transactions")
+2025-10-31 14:47:03,191 [INFO] [raw sql] ()
+2025-10-31 14:47:03,192 [INFO] COMMIT
+2025-10-31 14:47:03,215 [WARNING]  * Debugger is active!
+2025-10-31 14:47:03,220 [INFO]  * Debugger PIN: 120-342-846
+2025-10-31 14:47:12,130 [INFO] 127.0.0.1 - - [31/Oct/2025 14:47:12] "[33mPOST /payment/deposit HTTP/1.1[0m" 404 -
+2025-10-31 14:49:50,053 [INFO] BEGIN (implicit)
+2025-10-31 14:49:50,055 [INFO] PRAGMA main.table_info("users")
+2025-10-31 14:49:50,055 [INFO] [raw sql] ()
+2025-10-31 14:49:50,057 [INFO] PRAGMA main.table_info("login_attempts")
+2025-10-31 14:49:50,057 [INFO] [raw sql] ()
+2025-10-31 14:49:50,057 [INFO] PRAGMA main.table_info("games")
+2025-10-31 14:49:50,057 [INFO] [raw sql] ()
+2025-10-31 14:49:50,057 [INFO] PRAGMA main.table_info("bets")
+2025-10-31 14:49:50,057 [INFO] [raw sql] ()
+2025-10-31 14:49:50,059 [INFO] PRAGMA main.table_info("transactions")
+2025-10-31 14:49:50,059 [INFO] [raw sql] ()
+2025-10-31 14:49:50,059 [INFO] COMMIT
+2025-10-31 14:49:50,099 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-10-31 14:49:50,099 [INFO] [33mPress CTRL+C to quit[0m
+2025-10-31 14:49:50,102 [INFO]  * Restarting with stat
+2025-10-31 14:49:51,694 [INFO] BEGIN (implicit)
+2025-10-31 14:49:51,695 [INFO] PRAGMA main.table_info("users")
+2025-10-31 14:49:51,695 [INFO] [raw sql] ()
+2025-10-31 14:49:51,696 [INFO] PRAGMA main.table_info("login_attempts")
+2025-10-31 14:49:51,697 [INFO] [raw sql] ()
+2025-10-31 14:49:51,697 [INFO] PRAGMA main.table_info("games")
+2025-10-31 14:49:51,697 [INFO] [raw sql] ()
+2025-10-31 14:49:51,698 [INFO] PRAGMA main.table_info("bets")
+2025-10-31 14:49:51,698 [INFO] [raw sql] ()
+2025-10-31 14:49:51,700 [INFO] PRAGMA main.table_info("transactions")
+2025-10-31 14:49:51,700 [INFO] [raw sql] ()
+2025-10-31 14:49:51,701 [INFO] COMMIT
+2025-10-31 14:49:51,722 [WARNING]  * Debugger is active!
+2025-10-31 14:49:51,727 [INFO]  * Debugger PIN: 120-342-846
+2025-10-31 14:50:16,928 [INFO] 127.0.0.1 - - [31/Oct/2025 14:50:16] "[33mPOST /payment/deposit HTTP/1.1[0m" 404 -
